@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CAN CAN İLETİŞİM | Konya Sıfır & 2. El Telefon ve Aksesuar</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        canRed: '#e60000',
+                        canDarkRed: '#b30000',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f9fa;
+            color: #1d1d1f;
+        }
+        .apple-glass {
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between">
+
+    <!-- TOP ANNOUNCEMENT BAR -->
+    <div class="bg-canRed text-white text-xs py-2 px-4 text-center font-bold flex justify-between items-center max-w-7xl mx-auto w-full sm:rounded-b-xl shadow-md">
+        <div class="flex items-center space-x-2 mx-auto sm:mx-0">
+            <span class="inline-block w-2.5 h-2.5 rounded-full bg-white animate-pulse"></span>
+            <span>Pazar Günleri Açığız! Sıfır & 2. El Alım-Satım ve Teknik Servis Hizmeti</span>
+        </div>
+        <div class="hidden md:flex items-center space-x-4 text-white text-[11px]">
+            <span><i class="fa-solid fa-phone mr-1"></i> Maliye: 0540 154 42 42</span>
+            <span><i class="fa-solid fa-phone mr-1"></i> Işıklar: 0544 154 42 42</span>
+        </div>
+    </div>
+
+    <!-- MAIN NAVBAR -->
+    <header class="sticky top-0 z-40 apple-glass border-b border-slate-200/80 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- KUSURSUZ DİREKT EMBEDDED VEKTÖR LOGO -->
+                <div class="flex items-center space-x-3 cursor-pointer" onclick="switchCategory('all')">
+                    <div class="w-12 h-12 rounded-full overflow-hidden border-2 border-canRed shadow-md flex items-center justify-center bg-canRed flex-shrink-0">
+                        <svg viewBox="0 0 100 100" class="w-full h-full p-0.5">
+                            <circle cx="50" cy="50" r="48" fill="#e60000" />
+                            <circle cx="50" cy="50" r="43" fill="none" stroke="#ffffff" stroke-width="3" />
+                            <text x="50" y="52" font-family="'Inter', sans-serif" font-weight="900" font-size="22" fill="#ffffff" text-anchor="middle" dominant-baseline="middle">CAN</text>
+                            <text x="50" y="70" font-family="'Inter', sans-serif" font-weight="700" font-size="10" fill="#ffffff" text-anchor="middle" dominant-baseline="middle" letter-spacing="1">CAN</text>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="text-xl font-black tracking-tight text-slate-900 block leading-none">CAN CAN <span class="text-canRed">İLETİŞİM</span></span>
+                        <span class="text-[10px] text-slate-500 font-extrabold tracking-widest uppercase">Teknolojinin Kalbi • Konya</span>
+                    </div>
+                </div>
+
+                <!-- MAIN NAVIGATION TABS -->
+                <nav class="hidden md:flex items-center space-x-1 bg-slate-100 p-1.5 rounded-full border border-slate-200/80">
+                    <button onclick="switchCategory('all')" id="nav-all" class="nav-tab px-5 py-2 rounded-full text-xs font-black transition bg-white text-slate-900 shadow-sm">
+                        <i class="fa-solid fa-grip mr-1.5 text-slate-500"></i>Tüm İlanlar
+                    </button>
+                    <button onclick="switchCategory('phone')" id="nav-phone" class="nav-tab px-5 py-2 rounded-full text-xs font-black transition text-slate-600 hover:text-slate-900">
+                        <i class="fa-solid fa-mobile-screen mr-1.5 text-slate-500"></i>Telefonlar
+                    </button>
+                    <button onclick="switchCategory('accessory')" id="nav-accessory" class="nav-tab px-5 py-2 rounded-full text-xs font-black transition text-slate-600 hover:text-slate-900">
+                        <i class="fa-solid fa-headphones mr-1.5 text-slate-500"></i>Aksesuarlar
+                    </button>
+                </nav>
+
+                <!-- RIGHT ACTION BUTTONS -->
+                <div class="flex items-center space-x-2">
+                    <button onclick="promptAdminLogin()" class="flex items-center space-x-1.5 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition shadow-sm">
+                        <i class="fa-solid fa-lock text-canRed"></i>
+                        <span class="hidden sm:inline">İlan Paneli</span>
+                    </button>
+                    
+                    <a href="https://wa.me/905401544242" target="_blank" class="flex items-center space-x-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-sm transition">
+                        <i class="fa-brands fa-whatsapp text-sm"></i>
+                        <span class="hidden sm:inline">WhatsApp</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SHOWCASE & CAMPAIGN CARD -->
+    <section class="bg-gradient-to-b from-slate-100 via-white to-slate-50 border-b border-slate-200 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                
+                <div class="lg:col-span-7 space-y-3 text-center lg:text-left">
+                    <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-red-50 border border-red-200 text-canRed text-xs font-extrabold">
+                        <i class="fa-solid fa-fire text-amber-500"></i>
+                        <span>Maliye Karşısı & Fatih Işıklar Şubeleri</span>
+                    </div>
+                    <h1 class="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight leading-tight">
+                        Konya'nın İletişim Devinde <br class="hidden sm:inline"/>
+                        <span class="text-canRed">Sıfır & 2. El Fırsat Cihazlar</span>
+                    </h1>
+                    <p class="text-xs sm:text-sm text-slate-600 max-w-xl font-medium">
+                        Aradığınız tüm telefon ve aksesuarlar garantili ve faturalı olarak mağazalarımızda stokta!
+                    </p>
+
+                    <div class="flex flex-wrap justify-center lg:justify-start gap-2 pt-2">
+                        <a href="https://cancaniletisim.sahibinden.com/" target="_blank" class="px-3.5 py-2 rounded-xl bg-yellow-400 hover:bg-yellow-500 text-slate-900 font-extrabold text-xs shadow-sm flex items-center space-x-1.5 transition">
+                            <i class="fa-solid fa-store"></i>
+                            <span>Sahibinden Mağazamız</span>
+                        </a>
+                        <a href="https://instagram.com/cancan.premium" target="_blank" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 hover:opacity-90 text-white font-extrabold text-xs shadow-sm flex items-center space-x-1.5 transition">
+                            <i class="fa-brands fa-instagram"></i>
+                            <span>@cancan.premium</span>
+                        </a>
+                        <a href="https://instagram.com/cancanisiklar" target="_blank" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 hover:opacity-90 text-white font-extrabold text-xs shadow-sm flex items-center space-x-1.5 transition">
+                            <i class="fa-brands fa-instagram"></i>
+                            <span>@cancanisiklar</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5">
+                    <div class="bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white p-5 rounded-3xl shadow-xl border border-slate-700 relative overflow-hidden group">
+                        <div class="absolute top-3 right-3 bg-canRed text-white text-[10px] font-black px-3 py-1 rounded-full uppercase tracking-wider shadow">
+                            🔥 Haftanın Fırsat Cihazı
+                        </div>
+
+                        <div class="flex items-center space-x-4 my-2">
+                            <div class="w-24 h-24 bg-slate-800/80 rounded-2xl p-2 flex items-center justify-center flex-shrink-0 border border-slate-700">
+                                <img src="https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=600&auto=format&fit=crop&q=80" class="max-h-full object-contain group-hover:scale-110 transition duration-300">
+                            </div>
+                            <div>
+                                <span class="text-[10px] text-amber-400 font-bold uppercase tracking-wider block">Maliye Karşısı Stoklarında</span>
+                                <h3 class="font-black text-lg text-white leading-tight">iPhone 17 Pro Max</h3>
+                                <p class="text-[11px] text-slate-400 line-clamp-1 mt-0.5">256GB Çöl Titanyum - Apple TR Garanti</p>
+                                <div class="mt-2 text-xl font-black text-emerald-400">119.999 ₺</div>
+                            </div>
+                        </div>
+
+                        <div class="mt-3 pt-3 border-t border-slate-700/80 flex items-center justify-between">
+                            <span class="text-[11px] text-slate-400 font-medium">Stok Durumu: <strong class="text-white">Son 2 Adet</strong></span>
+                            <button onclick="openListingDetail(1)" class="px-4 py-2 bg-canRed hover:bg-canDarkRed text-white font-extrabold text-xs rounded-xl shadow transition flex items-center space-x-1">
+                                <span>İncele & WhatsApp'tan Yaz</span>
+                                <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SEARCH & FILTERS -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-4 z-20 relative">
+        <div class="bg-white rounded-2xl p-4 shadow-md border border-slate-200/90 flex flex-col md:flex-row items-center justify-between gap-3">
+            <div class="relative w-full md:w-80">
+                <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                <input type="text" id="searchInput" oninput="filterListings()" placeholder="Model veya ürün ara..." class="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs focus:bg-white focus:outline-none focus:ring-2 focus:ring-canRed font-semibold">
+            </div>
+            <div id="filter-buttons-container" class="flex items-center space-x-1.5 overflow-x-auto w-full md:w-auto pb-1 md:pb-0 text-xs font-extrabold"></div>
+        </div>
+    </section>
+
+    <!-- MAIN GRID -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-grow w-full">
+        <div class="flex items-center justify-between mb-4">
+            <h2 id="section-title" class="text-xl font-black text-slate-900 tracking-tight">Güncel Vitrin İlanları</h2>
+            <span id="item-count-badge" class="bg-red-50 text-canRed text-xs font-black px-3 py-1 rounded-full border border-red-200">0 İlan</span>
+        </div>
+        <div id="listings-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
+        <div id="empty-state" class="hidden text-center py-12 bg-white rounded-2xl border border-dashed border-slate-300">
+            <i class="fa-solid fa-mobile-screen text-4xl text-slate-300 mb-2"></i>
+            <h3 class="text-base font-bold text-slate-700">Aramanıza Uygun İlan Bulunamadı</h3>
+            <button onclick="resetFilters()" class="mt-3 px-4 py-2 bg-canRed text-white text-xs font-bold rounded-xl shadow">Tüm İlanları Sıfırla</button>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-900 text-white text-xs py-8 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div>
+                <div class="flex items-center space-x-2 mb-2">
+                    <div class="w-6 h-6 rounded-full overflow-hidden border border-canRed bg-canRed flex items-center justify-center text-white font-black text-[10px]">
+                        CAN
+                    </div>
+                    <span class="text-base font-black tracking-tight">CAN CAN İLETİŞİM</span>
+                </div>
+                <p class="text-slate-400 leading-relaxed">Konya'da 2 büyük şubemizle sıfır & 2. el telefon alım-satım, orijinal aksesuar ve garantili teknik servis.</p>
+            </div>
+            <div class="bg-slate-800/50 p-3.5 rounded-2xl border border-slate-700/60">
+                <h4 class="text-canRed font-black uppercase tracking-wider mb-1 text-[11px]"><i class="fa-solid fa-location-dot mr-1"></i> Şube 1 (Maliye Karşısı)</h4>
+                <p class="text-slate-300 text-[11px]">Nişantaşı Mh. Yahya Çavuş Cd. No:1/H Doğu İş Hanı Altı, Selçuklu / Konya</p>
+                <p class="text-emerald-400 font-black mt-2 text-xs"><i class="fa-solid fa-phone mr-1"></i> 0540 154 42 42</p>
+            </div>
+            <div class="bg-slate-800/50 p-3.5 rounded-2xl border border-slate-700/60">
+                <h4 class="text-canRed font-black uppercase tracking-wider mb-1 text-[11px]"><i class="fa-solid fa-location-dot mr-1"></i> Şube 2 (Fatih Işıklar)</h4>
+                <p class="text-slate-300 text-[11px]">Işıklar Mh. Yeğenoğlu Cd. No:4/H Selçuklu / Konya (Maliye Karşısı)</p>
+                <p class="text-emerald-400 font-black mt-2 text-xs"><i class="fa-solid fa-phone mr-1"></i> 0544 154 42 42</p>
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- MODAL 1: CİHAZ DETAY POPUP -->
+    <div id="product-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+        <div class="bg-white rounded-3xl max-w-4xl w-full overflow-hidden shadow-2xl border border-slate-200 relative my-auto">
+            <button onclick="closeProductModal()" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+
+            <div class="grid grid-cols-1 md:grid-cols-12">
+                <div class="md:col-span-5 bg-slate-50 p-6 flex flex-col justify-between items-center border-b md:border-b-0 md:border-r border-slate-200">
+                    <span id="modal-branch-badge" class="px-3 py-1 rounded-full text-[11px] font-black bg-red-100 text-canRed">Maliye Şubesi</span>
+                    
+                    <div class="my-4 h-56 flex items-center justify-center w-full">
+                        <img id="modal-image" src="" class="max-h-full object-contain transition duration-300 hover:scale-105">
+                    </div>
+
+                    <div id="modal-gallery-thumbs" class="flex items-center justify-center space-x-2 overflow-x-auto max-w-full py-1"></div>
+
+                    <div class="w-full text-center mt-3">
+                        <span id="modal-stock-badge" class="inline-block px-3 py-1 rounded-full text-[10px] font-black bg-emerald-100 text-emerald-800 border border-emerald-200">✨ Stokta Hazır</span>
+                    </div>
+                </div>
+
+                <div class="md:col-span-7 p-6 sm:p-8 flex flex-col justify-between space-y-4">
+                    <div>
+                        <div class="flex items-center justify-between">
+                            <span id="modal-brand-tag" class="text-xs font-black text-canRed uppercase tracking-wider">APPLE</span>
+                            <span id="modal-condition-text" class="text-[11px] font-extrabold text-slate-400">Sıfır Garanti</span>
+                        </div>
+                        <h2 id="modal-title" class="text-2xl font-black text-slate-900 mt-1">Ürün Başlığı</h2>
+                        <p id="modal-desc" class="text-xs text-slate-500 mt-1 leading-relaxed"></p>
+
+                        <div id="specs-grid" class="grid grid-cols-2 gap-2 my-3 bg-slate-50 p-3 rounded-2xl border border-slate-100 text-xs"></div>
+
+                        <div id="color-section" class="mt-3">
+                            <label class="block text-[11px] font-black text-slate-700 uppercase mb-1.5">Mevcut Stok Renkleri:</label>
+                            <div id="color-options-container" class="flex flex-wrap gap-2"></div>
+                        </div>
+
+                        <div id="gb-section" class="mt-3">
+                            <label class="block text-[11px] font-black text-slate-700 uppercase mb-1.5">Hafıza (GB) Seçimi:</label>
+                            <div id="gb-options-container" class="grid grid-cols-3 gap-2"></div>
+                        </div>
+                    </div>
+
+                    <div class="pt-3 border-t border-slate-200 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs text-slate-500 font-bold">Toplam Fiyat:</span>
+                            <span id="modal-price" class="text-2xl font-black text-slate-900">0 ₺</span>
+                        </div>
+
+                        <button onclick="orderViaWhatsapp()" class="w-full py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white font-black text-sm rounded-xl shadow-md transition flex items-center justify-center space-x-2">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                            <span>Şubeden Bilgi Al & WhatsApp'tan Yaz</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- MODAL 2: İLAN PANELS -->
+    <div id="admin-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-slate-200 relative p-6">
+            <div class="flex items-center justify-between border-b pb-3 mb-4">
+                <div class="flex items-center space-x-2">
+                    <i class="fa-solid fa-lock text-canRed text-lg"></i>
+                    <h3 class="font-black text-slate-900">Özel İlan Ekleme Paneli</h3>
+                </div>
+                <button onclick="closeAdminModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form onsubmit="handleAddNewListing(event)" class="space-y-3">
+                <div class="grid grid-cols-2 gap-2">
+                    <div>
+                        <label class="block text-[11px] font-black text-slate-700 mb-1">Kategori *</label>
+                        <select id="form-category" onchange="updateFormSubCategories()" class="w-full p-2.5 border rounded-xl text-xs bg-slate-50 font-bold">
+                            <option value="phone">Telefon İlanı</option>
+                            <option value="accessory">Aksesuar İlanı</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-black text-slate-700 mb-1">Şube Stok Durumu *</label>
+                        <select id="form-branch" class="w-full p-2.5 border rounded-xl text-xs bg-slate-50 font-bold">
+                            <option value="Maliye Karşısı Şubesi">Maliye Karşısı Şubesi</option>
+                            <option value="Fatih Işıklar Şubesi">Fatih Işıklar Şubesi</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-3 gap-2">
+                    <div>
+                        <label class="block text-[11px] font-black text-slate-700 mb-1">Marka / Tür *</label>
+                        <select id="form-brand" onchange="loadPresetModels()" class="w-full p-2.5 border rounded-xl text-xs bg-slate-50 font-bold"></select>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-black text-slate-700 mb-1">Durumu *</label>
+                        <select id="form-condition" class="w-full p-2.5 border rounded-xl text-xs bg-slate-50 font-bold">
+                            <option value="Sıfır">Sıfır Kapalı Kutu</option>
+                            <option value="İkinci El">Temiz 2. El</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-black text-slate-700 mb-1">Başlangıç Fiyatı (₺) *</label>
+                        <input type="number" id="form-price" required placeholder="15000" class="w-full p-2.5 border rounded-xl text-xs font-bold">
+                    </div>
+                </div>
+
+                <div id="preset-model-container">
+                    <label class="block text-[11px] font-black text-canRed mb-1">⚡ Hazır Model Seç (Otomatik Doldurur):</label>
+                    <select id="form-preset-model" onchange="autoFillModelSpecs()" class="w-full p-2.5 border-2 border-canRed/30 rounded-xl text-xs bg-red-50/50 font-black text-slate-800">
+                        <option value="">-- Model Seçin veya Manuel Yazın --</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-[11px] font-black text-slate-700 mb-1">İlan Başlığı / Ürün Adı *</label>
+                    <input type="text" id="form-title" required placeholder="Örn: iPhone 11" class="w-full p-2.5 border rounded-xl text-xs font-bold">
+                </div>
+
+                <div>
+                    <label class="block text-[11px] font-black text-slate-700 mb-1">Resim Dosyaları Seç (Birden Fazla Seçebilirsiniz) *</label>
+                    <input type="file" id="form-file" accept="image/*" multiple class="w-full p-2 border rounded-xl text-xs bg-slate-50 font-medium">
+                </div>
+
+                <div id="phone-specs-inputs" class="grid grid-cols-2 gap-2 bg-slate-50 p-2.5 rounded-xl border border-slate-200">
+                    <div>
+                        <label class="block text-[10px] font-bold text-slate-600 mb-1">Kamera (Otomatik)</label>
+                        <input type="text" id="form-spec-cam" placeholder="12 MP Çift Kamera" class="w-full p-1.5 border rounded-lg text-xs bg-white">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-bold text-slate-600 mb-1">İşlemci (Otomatik)</label>
+                        <input type="text" id="form-spec-chip" placeholder="A13 Bionic" class="w-full p-1.5 border rounded-lg text-xs bg-white">
+                    </div>
+                </div>
+
+                <div id="form-color-container">
+                    <label class="block text-[11px] font-black text-slate-700 mb-1">Stoktaki Renkler (Tıklayıp Seçin):</label>
+                    <div class="flex flex-wrap gap-3 bg-slate-50 p-2.5 rounded-xl border border-slate-200 text-xs font-bold">
+                        <label class="flex items-center space-x-1 cursor-pointer"><input type="checkbox" value="Siyah" class="color-checkbox accent-canRed" checked><span>Siyah</span></label>
+                        <label class="flex items-center space-x-1 cursor-pointer"><input type="checkbox" value="Beyaz" class="color-checkbox accent-canRed" checked><span>Beyaz</span></label>
+                        <label class="flex items-center space-x-1 cursor-pointer"><input type="checkbox" value="Yeşil" class="color-checkbox accent-canRed"><span>Yeşil</span></label>
+                        <label class="flex items-center space-x-1 cursor-pointer"><input type="checkbox" value="Kırmızı" class="color-checkbox accent-canRed"><span>Kırmızı</span></label>
+                        <label class="flex items-center space-x-1 cursor-pointer"><input type="checkbox" value="Mor" class="color-checkbox accent-canRed"><span>Mor</span></label>
+                        <label class="flex items-center space-x-1 cursor-pointer"><input type="checkbox" value="Gold / Titanyum" class="color-checkbox accent-canRed"><span>Gold / Titanyum</span></label>
+                    </div>
+                </div>
+
+                <div id="form-gb-container">
+                    <label class="block text-[11px] font-black text-slate-700 mb-1">GB Seçenekleri ve Ek Fiyat (Örn: 1500):</label>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 bg-slate-50 p-2.5 rounded-xl border border-slate-200 text-xs font-bold">
+                        <div id="gb-wrap-64GB" class="flex items-center space-x-1"><input type="checkbox" value="64 GB" class="gb-checkbox accent-canRed"> <span>64GB (+₺)</span><input type="number" placeholder="0" class="w-14 p-1 border rounded gb-price-diff text-[10px]"></div>
+                        <div id="gb-wrap-128GB" class="flex items-center space-x-1"><input type="checkbox" value="128 GB" class="gb-checkbox accent-canRed" checked> <span>128GB (+₺)</span><input type="number" placeholder="1500" class="w-14 p-1 border rounded gb-price-diff text-[10px]"></div>
+                        <div id="gb-wrap-256GB" class="flex items-center space-x-1"><input type="checkbox" value="256 GB" class="gb-checkbox accent-canRed"> <span>256GB (+₺)</span><input type="number" placeholder="3000" class="w-14 p-1 border rounded gb-price-diff text-[10px]"></div>
+                        <div id="gb-wrap-512GB" class="flex items-center space-x-1"><input type="checkbox" value="512 GB" class="gb-checkbox accent-canRed"> <span>512GB (+₺)</span><input type="number" placeholder="5000" class="w-14 p-1 border rounded gb-price-diff text-[10px]"></div>
+                        <div id="gb-wrap-1TB" class="flex items-center space-x-1"><input type="checkbox" value="1 TB" class="gb-checkbox accent-canRed"> <span>1TB (+₺)</span><input type="number" placeholder="8000" class="w-14 p-1 border rounded gb-price-diff text-[10px]"></div>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-[11px] font-black text-slate-700 mb-1">Açıklama & Not</label>
+                    <textarea id="form-desc" rows="2" placeholder="Cihaz özellikleri, fatura durumu..." class="w-full p-2.5 border rounded-xl text-xs"></textarea>
+                </div>
+
+                <button type="submit" class="w-full py-3 bg-canRed hover:bg-canDarkRed text-white font-black text-xs rounded-xl shadow transition">İlanı Vitrine Ekle</button>
+            </form>
+        </div>
+    </div>
+
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        const ADMIN_PIN = "1234";
+
+        const PHONE_BRANDS = ["Apple", "Samsung", "Xiaomi", "Infinix", "Realme", "Tecno", "Diğer"];
+        const ACCESSORY_TYPES = ["Şarj Aleti / Adaptör", "Kablo & Set", "Kılıf & Kapak", "Ekran Koruyucu (Cam)", "Kulaklık", "Powerbank", "Diğer Aksesuar"];
+
+        const MODEL_DATABASE = {
+            "Apple": [
+                { name: "iPhone 17 Pro Max", cam: "48 MP Pro Kamera", chip: "A19 Pro Bionic", gbs: ["256 GB", "512 GB", "1 TB"], colors: ["Siyah", "Beyaz", "Gold / Titanyum"] },
+                { name: "iPhone 16 Pro Max", cam: "48 MP Pro Kamera", chip: "A18 Pro Bionic", gbs: ["256 GB", "512 GB", "1 TB"], colors: ["Siyah", "Beyaz", "Gold / Titanyum"] },
+                { name: "iPhone 15 Pro Max", cam: "48 MP Pro Kamera", chip: "A17 Pro Bionic", gbs: ["256 GB", "512 GB", "1 TB"], colors: ["Siyah", "Beyaz", "Gold / Titanyum"] },
+                { name: "iPhone 13", cam: "12 MP Çift Kamera", chip: "A15 Bionic", gbs: ["128 GB", "256 GB"], colors: ["Siyah", "Beyaz", "Kırmızı", "Yeşil"] },
+                { name: "iPhone 12", cam: "12 MP Çift Kamera", chip: "A14 Bionic", gbs: ["64 GB", "128 GB", "256 GB"], colors: ["Siyah", "Beyaz", "Yeşil", "Mor"] },
+                { name: "iPhone 11", cam: "12 MP Çift Kamera", chip: "A13 Bionic", gbs: ["64 GB", "128 GB", "256 GB"], colors: ["Siyah", "Beyaz", "Yeşil", "Kırmızı", "Mor"] }
+            ],
+            "Samsung": [
+                { name: "Samsung Galaxy S24 Ultra", cam: "200 MP Kamera", chip: "Snapdragon 8 Gen 3", gbs: ["256 GB", "512 GB", "1 TB"], colors: ["Siyah", "Beyaz", "Gold / Titanyum"] }
+            ]
+        };
+
+        let listings = [
+            {
+                id: 1,
+                title: "iPhone 11",
+                brand: "Apple",
+                branch: "Fatih Işıklar Şubesi",
+                phoneNum: "05441544242",
+                category: "phone",
+                condition: "İkinci El",
+                basePrice: 16500,
+                images: [
+                    "https://images.unsplash.com/photo-1565849904461-04a58ad377e0?w=600&auto=format&fit=crop&q=80",
+                    "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600&auto=format&fit=crop&q=80"
+                ],
+                description: "Temiz 2. El, Pil %85, Kutu ve Faturası var.",
+                specs: { cam: "12 MP Çift Kamera", chip: "A13 Bionic" },
+                colors: ["Siyah", "Beyaz", "Yeşil", "Kırmızı"],
+                storage: [
+                    { label: "64 GB", extraPrice: 0 },
+                    { label: "128 GB", extraPrice: 1500 }
+                ]
+            }
+        ];
+
+        let currentCategory = 'all';
+        let currentSubFilter = 'all';
+        let activeSelectedItem = null;
+        let selectedGbExtra = 0;
+        let selectedGbLabel = "";
+        let selectedColor = "";
+
+        document.addEventListener('DOMContentLoaded', () => { 
+            updateSubFilterButtons();
+            renderListings(); 
+            updateFormSubCategories();
+        });
+
+        function switchCategory(cat) {
+            currentCategory = cat;
+            currentSubFilter = 'all';
+            document.querySelectorAll('.nav-tab').forEach(btn => btn.className = "nav-tab px-5 py-2 rounded-full text-xs font-black transition text-slate-600 hover:text-slate-900");
+            const activeBtn = document.getElementById(`nav-${cat}`);
+            if(activeBtn) activeBtn.className = "nav-tab px-5 py-2 rounded-full text-xs font-black transition bg-white text-slate-900 shadow-sm";
+            updateSubFilterButtons();
+            renderListings();
+        }
+
+        function updateSubFilterButtons() {
+            const container = document.getElementById('filter-buttons-container');
+            container.innerHTML = '';
+            let list = (currentCategory === 'accessory') ? ACCESSORY_TYPES : PHONE_BRANDS;
+
+            const allBtn = document.createElement('button');
+            allBtn.className = `px-3.5 py-2 rounded-xl whitespace-nowrap transition ${currentSubFilter === 'all' ? 'bg-slate-900 text-white font-extrabold' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}`;
+            allBtn.innerText = "Tümü";
+            allBtn.onclick = () => { currentSubFilter = 'all'; updateSubFilterButtons(); renderListings(); };
+            container.appendChild(allBtn);
+
+            list.forEach(item => {
+                const btn = document.createElement('button');
+                btn.className = `px-3.5 py-2 rounded-xl whitespace-nowrap transition ${currentSubFilter === item ? 'bg-slate-900 text-white font-extrabold' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}`;
+                btn.innerText = item;
+                btn.onclick = () => { currentSubFilter = item; updateSubFilterButtons(); renderListings(); };
+                container.appendChild(btn);
+            });
+        }
+
+        function renderListings() {
+            const grid = document.getElementById('listings-grid');
+            const emptyState = document.getElementById('empty-state');
+            const searchVal = document.getElementById('searchInput').value.toLowerCase();
+            grid.innerHTML = '';
+
+            let filtered = listings.filter(item => {
+                const matchCat = (currentCategory === 'all') || (item.category === currentCategory);
+                const matchSub = (currentSubFilter === 'all') || (item.brand === currentSubFilter);
+                const matchSearch = item.title.toLowerCase().includes(searchVal) || item.brand.toLowerCase().includes(searchVal);
+                return matchCat && matchSub && matchSearch;
+            });
+
+            document.getElementById('item-count-badge').innerText = `${filtered.length} İlan`;
+
+            if (filtered.length === 0) {
+                grid.classList.add('hidden');
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            grid.classList.remove('hidden');
+            emptyState.classList.add('hidden');
+
+            filtered.forEach(item => {
+                const card = document.createElement('div');
+                card.className = "bg-white rounded-2xl p-4 shadow-sm hover:shadow-md border border-slate-200/80 transition flex flex-col justify-between cursor-pointer group";
+                card.onclick = () => openListingDetail(item.id);
+
+                const coverImg = (item.images && item.images.length > 0) ? item.images[0] : (item.image || '');
+
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-[10px] font-black px-2.5 py-0.5 rounded-md bg-red-50 text-canRed border border-red-100">${item.branch}</span>
+                            <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">${item.brand}</span>
+                        </div>
+                        <div class="bg-slate-50 rounded-xl p-2 h-44 flex items-center justify-center mb-3 group-hover:bg-slate-100/70 transition">
+                            <img src="${coverImg}" class="max-h-36 object-contain group-hover:scale-105 transition duration-300">
+                        </div>
+                        <h3 class="font-extrabold text-slate-900 text-sm leading-tight group-hover:text-canRed transition">${item.title}</h3>
+                        <p class="text-[11px] text-slate-500 line-clamp-1 mt-1">${item.description}</p>
+                    </div>
+                    <div class="pt-3 mt-3 border-t border-slate-100 flex items-center justify-between">
+                        <span class="text-base font-black text-slate-900">${formatPrice(item.basePrice)} ₺</span>
+                        <span class="text-[11px] font-black text-canRed">İncele &rarr;</span>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function openListingDetail(id) {
+            const item = listings.find(x => x.id === id);
+            if(!item) return;
+            activeSelectedItem = item;
+
+            document.getElementById('modal-title').innerText = item.title;
+            document.getElementById('modal-brand-tag').innerText = item.brand;
+            document.getElementById('modal-branch-badge').innerText = `${item.branch} Stoklarında`;
+            document.getElementById('modal-desc').innerText = item.description;
+            document.getElementById('modal-condition-text').innerText = `${item.condition} Garanti`;
+
+            const mainImg = document.getElementById('modal-image');
+            const thumbsContainer = document.getElementById('modal-gallery-thumbs');
+            thumbsContainer.innerHTML = '';
+
+            const imgList = (item.images && item.images.length > 0) ? item.images : [item.image];
+            mainImg.src = imgList[0];
+
+            if(imgList.length > 1) {
+                imgList.forEach((imgUrl, idx) => {
+                    const thumb = document.createElement('img');
+                    thumb.src = imgUrl;
+                    thumb.className = `w-10 h-10 object-cover rounded-lg border-2 cursor-pointer transition ${idx === 0 ? 'border-canRed scale-105' : 'border-slate-200 opacity-70 hover:opacity-100'}`;
+                    thumb.onclick = () => {
+                        mainImg.src = imgUrl;
+                        document.querySelectorAll('#modal-gallery-thumbs img').forEach(t => t.className = "w-10 h-10 object-cover rounded-lg border-2 border-slate-200 opacity-70 hover:opacity-100");
+                        thumb.className = "w-10 h-10 object-cover rounded-lg border-2 border-canRed scale-105";
+                    };
+                    thumbsContainer.appendChild(thumb);
+                });
+            }
+
+            const specsGrid = document.getElementById('specs-grid');
+            if(item.category === 'phone') {
+                specsGrid.innerHTML = `
+                    <div class="flex items-center space-x-2 text-slate-700"><i class="fa-solid fa-camera text-canRed"></i><span>${item.specs?.cam || 'Gelişmiş Kamera'}</span></div>
+                    <div class="flex items-center space-x-2 text-slate-700"><i class="fa-solid fa-microchip text-canRed"></i><span>${item.specs?.chip || 'Yüksek Performans'}</span></div>
+                    <div class="flex items-center space-x-2 text-slate-700"><i class="fa-solid fa-shield-halved text-canRed"></i><span>Garantili Cihaz</span></div>
+                    <div class="flex items-center space-x-2 text-slate-700"><i class="fa-solid fa-battery-full text-canRed"></i><span>A Kalite Batarya</span></div>
+                `;
+            } else {
+                specsGrid.innerHTML = `
+                    <div class="flex items-center space-x-2 text-slate-700"><i class="fa-solid fa-bolt text-amber-500"></i><span>${item.specs?.power || 'Hızlı Şarj'}</span></div>
+                    <div class="flex items-center space-x-2 text-slate-700"><i class="fa-solid fa-plug text-blue-500"></i><span>${item.specs?.connection || 'Orijinal Malzeme'}</span></div>
+                `;
+            }
+
+            const colorSection = document.getElementById('color-section');
+            const colorContainer = document.getElementById('color-options-container');
+            colorContainer.innerHTML = '';
+
+            if(item.colors && item.colors.length > 0) {
+                colorSection.classList.remove('hidden');
+                selectedColor = item.colors[0];
+                item.colors.forEach((c, idx) => {
+                    const btn = document.createElement('button');
+                    btn.className = `px-3 py-1.5 rounded-xl border text-xs font-bold transition color-btn ${idx === 0 ? 'border-canRed bg-red-50 text-canRed shadow-sm' : 'border-slate-200 text-slate-700'}`;
+                    btn.innerText = c;
+                    btn.onclick = () => {
+                        document.querySelectorAll('.color-btn').forEach(b => b.className = "px-3 py-1.5 rounded-xl border text-xs font-bold transition color-btn border-slate-200 text-slate-700");
+                        btn.className = "px-3 py-1.5 rounded-xl border text-xs font-bold transition color-btn border-canRed bg-red-50 text-canRed shadow-sm";
+                        selectedColor = c;
+                    };
+                    colorContainer.appendChild(btn);
+                });
+            } else {
+                colorSection.classList.add('hidden');
+            }
+
+            const gbSection = document.getElementById('gb-section');
+            const gbContainer = document.getElementById('gb-options-container');
+            gbContainer.innerHTML = '';
+
+            if(item.category === 'phone' && item.storage && item.storage.length > 0) {
+                gbSection.classList.remove('hidden');
+                selectedGbExtra = item.storage[0].extraPrice || 0;
+                selectedGbLabel = item.storage[0].label;
+
+                item.storage.forEach((s, idx) => {
+                    const btn = document.createElement('button');
+                    btn.className = `p-2.5 rounded-xl border text-center text-xs font-bold transition gb-btn ${idx === 0 ? 'border-canRed bg-red-50 text-canRed ring-2 ring-canRed/20' : 'border-slate-200 text-slate-700 hover:bg-slate-50'}`;
+                    btn.innerText = s.label;
+                    btn.onclick = () => {
+                        document.querySelectorAll('.gb-btn').forEach(b => b.className = "p-2.5 rounded-xl border text-center text-xs font-bold transition gb-btn border-slate-200 text-slate-700 hover:bg-slate-50");
+                        btn.className = "p-2.5 rounded-xl border text-center text-xs font-bold transition gb-btn border-canRed bg-red-50 text-canRed ring-2 ring-canRed/20";
+                        
+                        selectedGbExtra = s.extraPrice || 0;
+                        selectedGbLabel = s.label;
+                        updateTotalPrice();
+                    };
+                    gbContainer.appendChild(btn);
+                });
+            } else {
+                gbSection.classList.add('hidden');
+                selectedGbExtra = 0;
+                selectedGbLabel = "";
+            }
+
+            updateTotalPrice();
+            document.getElementById('product-modal').classList.remove('hidden');
+        }
+
+        function updateTotalPrice() {
+            if(!activeSelectedItem) return;
+            const total = activeSelectedItem.basePrice + selectedGbExtra;
+            document.getElementById('modal-price').innerText = `${formatPrice(total)} ₺`;
+        }
+
+        function closeProductModal() { document.getElementById('product-modal').classList.add('hidden'); }
+
+        function orderViaWhatsapp() {
+            if(!activeSelectedItem) return;
+            const phone = activeSelectedItem.phoneNum || "05401544242";
+            const total = activeSelectedItem.basePrice + selectedGbExtra;
+            let detailStr = selectedGbLabel ? ` (${selectedGbLabel})` : '';
+            let colorStr = selectedColor ? ` [Renk: ${selectedColor}]` : '';
+
+            const msg = `Merhaba Can Can İletişim! Sitenizdeki ${activeSelectedItem.title}${detailStr}${colorStr} - ${formatPrice(total)} ₺ ilanınız için bilgi almak istiyorum. (${activeSelectedItem.branch})`;
+            window.open(`https://wa.me/90${phone}?text=${encodeURIComponent(msg)}`, '_blank');
+        }
+
+        function promptAdminLogin() {
+            const pwd = prompt("Can Can İletişim İlan Paneli Şifresi:");
+            if (pwd === ADMIN_PIN) document.getElementById('admin-modal').classList.remove('hidden');
+            else if (pwd !== null) alert("Hatalı Şifre!");
+        }
+
+        function closeAdminModal() { document.getElementById('admin-modal').classList.add('hidden'); }
+
+        function updateFormSubCategories() {
+            const cat = document.getElementById('form-category').value;
+            const brandSelect = document.getElementById('form-brand');
+            const gbContainer = document.getElementById('form-gb-container');
+            const colorContainer = document.getElementById('form-color-container');
+            const phoneSpecs = document.getElementById('phone-specs-inputs');
+            const presetContainer = document.getElementById('preset-model-container');
+
+            brandSelect.innerHTML = '';
+            let list = (cat === 'phone') ? PHONE_BRANDS : ACCESSORY_TYPES;
+
+            list.forEach(item => {
+                const opt = document.createElement('option');
+                opt.value = item;
+                opt.innerText = item;
+                brandSelect.appendChild(opt);
+            });
+
+            if(cat === 'accessory') {
+                gbContainer.classList.add('hidden');
+                colorContainer.classList.add('hidden');
+                phoneSpecs.classList.add('hidden');
+                presetContainer.classList.add('hidden');
+            } else {
+                gbContainer.classList.remove('hidden');
+                colorContainer.classList.remove('hidden');
+                phoneSpecs.classList.remove('hidden');
+                presetContainer.classList.remove('hidden');
+                loadPresetModels();
+            }
+        }
+
+        function loadPresetModels() {
+            const brand = document.getElementById('form-brand').value;
+            const select = document.getElementById('form-preset-model');
+            select.innerHTML = '<option value="">-- Model Seçin veya Manuel Yazın --</option>';
+
+            if(MODEL_DATABASE[brand]) {
+                MODEL_DATABASE[brand].forEach((m, idx) => {
+                    const opt = document.createElement('option');
+                    opt.value = idx;
+                    opt.innerText = m.name;
+                    select.appendChild(opt);
+                });
+            }
+        }
+
+        function autoFillModelSpecs() {
+            const brand = document.getElementById('form-brand').value;
+            const idx = document.getElementById('form-preset-model').value;
+            if(idx === "") return;
+
+            const modelData = MODEL_DATABASE[brand][idx];
+            if(modelData) {
+                document.getElementById('form-title').value = modelData.name;
+                document.getElementById('form-spec-cam').value = modelData.cam;
+                document.getElementById('form-spec-chip').value = modelData.chip;
+
+                document.querySelectorAll('.gb-checkbox').forEach(cb => {
+                    const parent = cb.parentElement;
+                    if(modelData.gbs.includes(cb.value)) {
+                        parent.style.display = "flex";
+                        cb.checked = true;
+                    } else {
+                        parent.style.display = "none";
+                        cb.checked = false;
+                    }
+                });
+
+                document.querySelectorAll('.color-checkbox').forEach(cb => {
+                    cb.checked = modelData.colors ? modelData.colors.includes(cb.value) : false;
+                });
+            }
+        }
+
+        function handleAddNewListing(e) {
+            e.preventDefault();
+            const category = document.getElementById('form-category').value;
+            const branch = document.getElementById('form-branch').value;
+            const brand = document.getElementById('form-brand').value;
+            const condition = document.getElementById('form-condition').value;
+            const price = parseFloat(document.getElementById('form-price').value);
+            const title = document.getElementById('form-title').value;
+            const desc = document.getElementById('form-desc').value;
+            const fileInput = document.getElementById('form-file');
+
+            const phoneNum = branch.includes("Maliye") ? "05401544242" : "05441544242";
+
+            let selectedGBs = [];
+            if(category === 'phone') {
+                document.querySelectorAll('.gb-checkbox:checked').forEach(cb => {
+                    if(cb.parentElement.style.display !== "none") {
+                        const inputVal = cb.parentElement.querySelector('.gb-price-diff')?.value;
+                        const extra = parseFloat(inputVal) || 0;
+                        selectedGBs.push({ label: cb.value, extraPrice: extra });
+                    }
+                });
+            }
+
+            let selectedColors = [];
+            if(category === 'phone') {
+                document.querySelectorAll('.color-checkbox:checked').forEach(cb => {
+                    selectedColors.push(cb.value);
+                });
+            }
+
+            const files = fileInput.files;
+            let imageList = [];
+
+            if(files && files.length > 0) {
+                let loadedCount = 0;
+                for(let i=0; i < files.length; i++) {
+                    const reader = new FileReader();
+                    reader.onload = function(evt) {
+                        imageList.push(evt.target.result);
+                        loadedCount++;
+                        if(loadedCount === files.length) {
+                            saveListing(imageList);
+                        }
+                    }
+                    reader.readAsDataURL(files[i]);
+                }
+            } else {
+                imageList.push("https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600&auto=format&fit=crop&q=80");
+                saveListing(imageList);
+            }
+
+            function saveListing(imgs) {
+                listings.unshift({
+                    id: Date.now(),
+                    title, brand, branch, phoneNum, category, condition, basePrice: price,
+                    images: imgs,
+                    description: desc || "Mağaza garantilidir.",
+                    specs: {
+                        cam: document.getElementById('form-spec-cam').value || "Pro Kamera",
+                        chip: document.getElementById('form-spec-chip').value || "Yüksek Performans"
+                    },
+                    colors: selectedColors,
+                    storage: selectedGBs
+                });
+
+                renderListings();
+                closeAdminModal();
+                alert(`${imgs.length} adet fotoğraflı ilan vitrine eklendi!`);
+            }
+        }
+
+        function filterListings() { renderListings(); }
+        function resetFilters() { currentCategory = 'all'; currentSubFilter = 'all'; document.getElementById('searchInput').value = ''; switchCategory('all'); }
+        function formatPrice(n) { return n.toLocaleString('tr-TR'); }
+    </script>
+</body>
+</html>
