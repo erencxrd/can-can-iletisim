@@ -33,6 +33,12 @@
             backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
         }
+        /* SİYAH KENARLARI KIRPIP YUVARLAK İÇİNE TAM OTURTMA KURALI */
+        .clean-logo-img {
+            object-fit: cover;
+            object-position: center;
+            transform: scale(1.08); /* Siyah kenarlık var ise dışarı fırlatıp kırpar */
+        }
     </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between">
@@ -54,10 +60,10 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-20">
                 
-                <!-- %100 GARANTİLİ KUSURSUZ VEKTÖR LOGO -->
+                <!-- GİTHUB YEREL LOGO BAĞLANTISI -->
                 <div class="flex items-center space-x-3 cursor-pointer" onclick="switchCategory('all')">
-                    <div class="w-12 h-12 rounded-full overflow-hidden border-2 border-canRed shadow-md bg-white flex-shrink-0">
-                        <img src="logo.jpg" alt="Can Can İletişim Logo" class="w-full h-full object-cover">
+                    <div class="w-12 h-12 rounded-full overflow-hidden border-2 border-canRed shadow-md flex items-center justify-center bg-white flex-shrink-0">
+                        <img src="logo.jpg" alt="CAN CAN İLETİŞİM" class="w-full h-full clean-logo-img">
                     </div>
                     <div>
                         <span class="text-xl font-black tracking-tight text-slate-900 block leading-none">CAN CAN <span class="text-canRed">İLETİŞİM</span></span>
@@ -190,8 +196,8 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-6">
             <div>
                 <div class="flex items-center space-x-2 mb-2">
-                    <div class="w-8 h-8 rounded-full overflow-hidden bg-white">
-                        <img src="logo.jpg" alt="Can Can İletişim Logo" class="w-full h-full object-cover">
+                    <div class="w-6 h-6 rounded-full overflow-hidden border border-canRed">
+                        <img src="logo.jpg" class="w-full h-full clean-logo-img">
                     </div>
                     <span class="text-base font-black tracking-tight">CAN CAN İLETİŞİM</span>
                 </div>
